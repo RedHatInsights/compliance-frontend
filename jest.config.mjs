@@ -26,6 +26,7 @@ export default {
       '@redhat-cloud-services/tabletools',
       '@tanstack/react-pacer',
       '@tanstack/pacer',
+      '@faker-js/faker',
     ].join('|')})`,
   ],
   moduleNameMapper: {
