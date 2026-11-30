@@ -32,10 +32,8 @@ describe('useIssuesFetch helpers', () => {
       ).toEqual('var_accounts_maximum_age_login_defs');
     });
 
-    it('returns short var_* keys unchanged', () => {
-      expect(toPlaybookVarKey('var_accounts_tmout')).toEqual(
-        'var_accounts_tmout',
-      );
+    it('returns undefined when the XCCDF prefix is missing', () => {
+      expect(toPlaybookVarKey('var_accounts_tmout')).toBeUndefined();
     });
   });
 

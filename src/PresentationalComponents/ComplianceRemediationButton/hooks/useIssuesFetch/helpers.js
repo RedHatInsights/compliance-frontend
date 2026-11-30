@@ -37,16 +37,11 @@ export const buildSystemOsMinorMap = (reportTestResults = []) =>
 // Playbooks use short keys (var_*), not full XCCDF ref_ids
 // (xccdf_org.ssgproject.content_value_var_*).
 export const toPlaybookVarKey = (refId) => {
-  if (!refId) {
+  if (!refId?.startsWith(CONTENT_VALUE_PREFIX)) {
     return undefined;
   }
 
-  if (refId.startsWith(CONTENT_VALUE_PREFIX)) {
-    return refId.slice(CONTENT_VALUE_PREFIX.length);
-  }
-
-  const shortVarMatch = refId.match(/var_[A-Za-z0-9_]+$/);
-  return shortVarMatch ? shortVarMatch[0] : refId;
+  return refId.slice(CONTENT_VALUE_PREFIX.length);
 };
 
 // Returns { [var_*]: value } for overrides whose UUIDs are in valueCheckIds.
@@ -168,28 +163,30 @@ const attachValueOverrides = (
   overridesByOsMinor,
   valueDefinitionsBySecurityGuideId,
 ) => {
+  const { value_checks: valueChecks = [], ...remediationIssue } = issue;
+
   const overrideEntry = resolveValueOverridesForSystems(
-    issue.systems,
+    remediationIssue.systems,
     systemOsMinorMap,
     overridesByOsMinor,
   );
 
   if (!overrideEntry) {
-    return issue;
+    return remediationIssue;
   }
 
   const valueOverrides = mapValueOverridesToPlaybookVars(
     overrideEntry.value_overrides,
     valueDefinitionsBySecurityGuideId[overrideEntry.security_guide_id] || [],
-    issue.value_checks || [],
+    valueChecks,
   );
 
   if (Object.keys(valueOverrides).length === 0) {
-    return issue;
+    return remediationIssue;
   }
 
   return {
-    ...issue,
+    ...remediationIssue,
     value_overrides: valueOverrides,
   };
 };
@@ -224,7 +221,6 @@ export const compileRemediatonData = (
           ...remediationResult,
           [rule_id]: {
             id: remediation_issue_id,
-            rule_id,
             precedence,
             description,
             value_checks:
@@ -237,20 +233,14 @@ export const compileRemediatonData = (
         }),
         {},
       ),
-  ).map((issue) => {
-    const issueWithOverrides = attachValueOverrides(
+  ).map((issue) =>
+    attachValueOverrides(
       issue,
       systemOsMinorMap,
       overridesByOsMinor,
       valueDefinitionsBySecurityGuideId,
-    );
-    const {
-      rule_id: _ruleId,
-      value_checks: _valueChecks,
-      ...remediationIssue
-    } = issueWithOverrides;
-    return remediationIssue;
-  });
+    ),
+  );
 
   const systems = uniq(
     remediatableIssues.reduce((systemIds, { systems }) => {
