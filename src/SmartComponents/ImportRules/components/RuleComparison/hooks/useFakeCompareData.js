@@ -1,4 +1,4 @@
-// import { useFullTableState } from 'bastilian-tabletools';
+// import { useFullTableState } from '@redhat-cloud-services/tabletools';
 import useTailoringRules from 'Utilities/hooks/api/useTailoringRules';
 
 const useFakeCompareData = ({ tailoringId, policyId }) => {

@@ -3,7 +3,7 @@ import propTypes from 'prop-types';
 import { faker } from '@faker-js/faker';
 
 import { Content, ContentVariants } from '@patternfly/react-core';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 
 import ComparisonTable from './components/ComparisonTable/ComparisonTable';
 import useFakeCompareData from './hooks/useFakeCompareData';

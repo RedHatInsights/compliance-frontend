@@ -1,7 +1,7 @@
 import React from 'react';
 import { RebootingIcon } from '@patternfly/react-icons';
 import propTypes from 'prop-types';
-import { useStateCallbacks } from 'bastilian-tabletools';
+import { useStateCallbacks } from '@redhat-cloud-services/tabletools';
 
 const ResetRules = () => {
   const callbacks = useStateCallbacks();

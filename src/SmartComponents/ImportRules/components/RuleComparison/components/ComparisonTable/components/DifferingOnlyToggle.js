@@ -1,7 +1,7 @@
 import React from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@patternfly/react-core';
 
-import { useTableState } from 'bastilian-tabletools';
+import { useTableState } from '@redhat-cloud-services/tabletools';
 
 const DifferingOnlyToggle = () => {
   const [differingOnly, setDifferingOnly] = useTableState('diffOnly', false);

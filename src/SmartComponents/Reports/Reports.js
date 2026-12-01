@@ -6,7 +6,7 @@ import {
   ReportsEmptyState,
   CenteredSpinner,
 } from 'PresentationalComponents';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 
 import useReports from 'Utilities/hooks/api/useReports';
 import useReportsOS from 'Utilities/hooks/api/useReportsOs';

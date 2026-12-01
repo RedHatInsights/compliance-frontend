@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import items from '@/__fixtures__/legacy/items';
 import columns from '@/__fixtures__/legacy/columns';
 
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 import ComplianceTable from './ComplianceTable';
 
 const queryClient = new QueryClient();

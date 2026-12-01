@@ -12,7 +12,7 @@ import {
 } from 'PresentationalComponents';
 import usePolicies from 'Utilities/hooks/api/usePolicies';
 import ComplianceEmptyState from 'PresentationalComponents/ComplianceEmptyState';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 import CompliancePageHeader from 'PresentationalComponents/CompliancePageHeader/CompliancePageHeader';
 import { policiesPopoverData } from '@/constants';
 import useFeatureFlag from 'Utilities/hooks/unleash/useFeatureFlag';

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
-import { useBulkSelect } from 'bastilian-tabletools';
-import useTableToolsForDeprecatedTable from 'bastilian-tabletools/dist/components/DeprecatedTable/hooks/useTableToolsForDeprecatedTable';
+import { useBulkSelect } from '@redhat-cloud-services/tabletools';
+import useTableToolsForDeprecatedTable from '@redhat-cloud-services/tabletools/dist/components/DeprecatedTable/hooks/useTableToolsForDeprecatedTable';
 import { setDisabledSelection } from 'Store/Actions/SystemActions';
 
 const useSystemsBulkSelect = ({

@@ -1,5 +1,5 @@
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
-import { useExport } from 'bastilian-tabletools';
+import { useExport } from '@redhat-cloud-services/tabletools';
 
 export const useSystemsExport = ({ columns, exporter, total }) => {
   const addNotification = useAddNotification();

@@ -12,7 +12,7 @@ jest.mock('Utilities/hooks/api/useSecurityGuidesOS');
 jest.mock('Utilities/hooks/api/useSupportedProfiles');
 
 /* eslint-disable react/prop-types */
-jest.mock('bastilian-tabletools', () => ({
+jest.mock('@redhat-cloud-services/tabletools', () => ({
   TableStateProvider: ({ children }) => children,
 }));
 

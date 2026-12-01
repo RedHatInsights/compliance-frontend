@@ -1,11 +1,11 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { useSerialisedTableState } from 'bastilian-tabletools';
+import { useSerialisedTableState } from '@redhat-cloud-services/tabletools';
 import useComplianceApi from 'Utilities/hooks/useComplianceApi';
 import TestWrapper from 'Utilities/TestWrapper';
 import useComplianceQuery from './useComplianceQuery';
 
 jest.mock('Utilities/hooks/useComplianceApi');
-jest.mock('bastilian-tabletools');
+jest.mock('@redhat-cloud-services/tabletools');
 
 describe('useComplianceQuery', () => {
   const apiMock = jest.fn(() => ({
