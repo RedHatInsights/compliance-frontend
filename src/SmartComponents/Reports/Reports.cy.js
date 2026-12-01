@@ -251,12 +251,10 @@ describe('Reports table tests', () => {
         cy.wait('@reportsBatch3');
 
         // check if file downloaded and not empty
-        cy.exec(`ls cypress/downloads | grep .csv | sort -n | tail -1`).then(
-          function (result) {
-            let res = result.stdout;
-            cy.readFile('cypress/downloads/' + res).should('not.be.empty');
-          },
-        );
+        cy.task('latestDownload', 'csv').then(function (result) {
+          let res = result.stdout;
+          cy.readFile('cypress/downloads/' + res).should('not.be.empty');
+        });
       });
       it('JSON report download and content', () => {
         cy.get('button[aria-label="Export"]').click();
@@ -266,51 +264,47 @@ describe('Reports table tests', () => {
         cy.wait('@reportsBatch3');
 
         // validate json content
-        cy.exec('ls cypress/downloads | grep .json | sort -n | tail -1').then(
-          function (result) {
-            let res = result.stdout;
-            cy.readFile('cypress/downloads/' + res)
-              .should('not.be.empty')
-              .then((fileContent) => {
-                assert(
-                  fileContent.length === reportsData.length,
-                  'Length of profiles is different',
-                );
-                fileContent.forEach((item) => {
-                  reportsData.forEach((report) => {
-                    if (report.title == item['policy']) {
-                      assert(
-                        item['operatingSystem'].includes(
-                          report.os_major_version,
-                        ),
-                        getComparisonMessage(
-                          'Operating system',
-                          report.os_major_version,
-                          item['operatingSystem'],
-                        ),
-                      );
-                      let systemMeetingCompliance = `${report.compliant_system_count} of ${report.reported_system_count} systems`;
-                      let unsupportedCount = report.unsupported_system_count;
-                      if (unsupportedCount != 0) {
-                        systemMeetingCompliance =
-                          systemMeetingCompliance +
-                          ` | ${unsupportedCount} unsupported`;
-                      }
-                      assert(
-                        item['systemsMeetingCompliance'] ===
-                          systemMeetingCompliance,
-                        getComparisonMessage(
-                          'Systems meeting compliance',
-                          systemMeetingCompliance,
-                          item['systemsMeetingCompliance'],
-                        ),
-                      );
+        cy.task('latestDownload', 'json').then(function (result) {
+          let res = result.stdout;
+          cy.readFile('cypress/downloads/' + res)
+            .should('not.be.empty')
+            .then((fileContent) => {
+              assert(
+                fileContent.length === reportsData.length,
+                'Length of profiles is different',
+              );
+              fileContent.forEach((item) => {
+                reportsData.forEach((report) => {
+                  if (report.title == item['policy']) {
+                    assert(
+                      item['operatingSystem'].includes(report.os_major_version),
+                      getComparisonMessage(
+                        'Operating system',
+                        report.os_major_version,
+                        item['operatingSystem'],
+                      ),
+                    );
+                    let systemMeetingCompliance = `${report.compliant_system_count} of ${report.reported_system_count} systems`;
+                    let unsupportedCount = report.unsupported_system_count;
+                    if (unsupportedCount != 0) {
+                      systemMeetingCompliance =
+                        systemMeetingCompliance +
+                        ` | ${unsupportedCount} unsupported`;
                     }
-                  });
+                    assert(
+                      item['systemsMeetingCompliance'] ===
+                        systemMeetingCompliance,
+                      getComparisonMessage(
+                        'Systems meeting compliance',
+                        systemMeetingCompliance,
+                        item['systemsMeetingCompliance'],
+                      ),
+                    );
+                  }
                 });
               });
-          },
-        );
+            });
+        });
       });
     });
 

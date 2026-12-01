@@ -278,12 +278,10 @@ describe('Policies table tests API V2', () => {
         cy.wait('@policiesBatch2');
 
         // check if file downloaded and not empty
-        cy.exec(`ls cypress/downloads | grep .csv | sort -n | tail -1`).then(
-          function (result) {
-            let res = result.stdout;
-            cy.readFile('cypress/downloads/' + res).should('not.be.empty');
-          },
-        );
+        cy.task('latestDownload', 'csv').then(function (result) {
+          let res = result.stdout;
+          cy.readFile('cypress/downloads/' + res).should('not.be.empty');
+        });
       });
       it('JSON report download and content', () => {
         cy.get('button[aria-label="Export"]').click();
@@ -292,62 +290,60 @@ describe('Policies table tests API V2', () => {
         cy.wait('@policiesBatch2');
 
         // validate json content
-        cy.exec('ls cypress/downloads | grep .json | sort -n | tail -1').then(
-          function (result) {
-            let res = result.stdout;
-            cy.readFile('cypress/downloads/' + res)
-              .should('not.be.empty')
-              .then((fileContent) => {
-                assert(
-                  fileContent.length === policiesData.length,
-                  'Length of policies is different',
-                );
-                fileContent.forEach((item) => {
-                  policiesData.forEach((policy) => {
-                    if (policy.title == item['name']) {
-                      assert(
-                        `RHEL ${policy.os_major_version}` ===
-                          item['operatingSystem'],
-                        getComparisonMessage(
-                          'OS',
-                          policy.os_major_version,
-                          item['operatingSystem'],
-                        ),
-                      );
-                      assert(
-                        policy.total_system_count === item['systems'],
-                        getComparisonMessage(
-                          'Systems',
-                          policy.total_system_count,
-                          item['systems'],
-                        ),
-                      );
-                      const businessObj = policy.business_objective
-                        ? policy.business_objective
-                        : '--';
-                      assert(
-                        businessObj === item['businessObjective'],
-                        getComparisonMessage(
-                          'BO',
-                          businessObj,
-                          item['businessObjective'],
-                        ),
-                      );
-                      assert(
-                        `${policy.compliance_threshold}%` ==
-                          item['complianceThreshold'],
-                        getComparisonMessage(
-                          'Threshold',
-                          `${policy.compliance_threshold}%`,
-                          item['complianceThreshold'],
-                        ),
-                      );
-                    }
-                  });
+        cy.task('latestDownload', 'json').then(function (result) {
+          let res = result.stdout;
+          cy.readFile('cypress/downloads/' + res)
+            .should('not.be.empty')
+            .then((fileContent) => {
+              assert(
+                fileContent.length === policiesData.length,
+                'Length of policies is different',
+              );
+              fileContent.forEach((item) => {
+                policiesData.forEach((policy) => {
+                  if (policy.title == item['name']) {
+                    assert(
+                      `RHEL ${policy.os_major_version}` ===
+                        item['operatingSystem'],
+                      getComparisonMessage(
+                        'OS',
+                        policy.os_major_version,
+                        item['operatingSystem'],
+                      ),
+                    );
+                    assert(
+                      policy.total_system_count === item['systems'],
+                      getComparisonMessage(
+                        'Systems',
+                        policy.total_system_count,
+                        item['systems'],
+                      ),
+                    );
+                    const businessObj = policy.business_objective
+                      ? policy.business_objective
+                      : '--';
+                    assert(
+                      businessObj === item['businessObjective'],
+                      getComparisonMessage(
+                        'BO',
+                        businessObj,
+                        item['businessObjective'],
+                      ),
+                    );
+                    assert(
+                      `${policy.compliance_threshold}%` ==
+                        item['complianceThreshold'],
+                      getComparisonMessage(
+                        'Threshold',
+                        `${policy.compliance_threshold}%`,
+                        item['complianceThreshold'],
+                      ),
+                    );
+                  }
                 });
               });
-          },
-        );
+            });
+        });
       });
     });
 
