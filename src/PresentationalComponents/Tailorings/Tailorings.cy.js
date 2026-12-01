@@ -315,12 +315,10 @@ describe('Tailorings - Tailorings on Policy details', () => {
       if (rules.length > 50) {
         cy.wait(`@${endpoint}Batch2`);
       }
-      cy.exec(`ls cypress/downloads | grep .csv | sort -n | tail -1`).then(
-        function (result) {
-          let res = result.stdout;
-          cy.readFile('cypress/downloads/' + res).should('not.be.empty');
-        },
-      );
+      cy.task('latestDownload', 'csv').then(function (result) {
+        let res = result.stdout;
+        cy.readFile('cypress/downloads/' + res).should('not.be.empty');
+      });
     });
     it('Export JSON rules work', () => {
       cy.get('button[aria-label="Export"]').should('be.visible').click();
@@ -331,52 +329,50 @@ describe('Tailorings - Tailorings on Policy details', () => {
       }
 
       // validate json content
-      cy.exec('ls cypress/downloads | grep .json | sort -n | tail -1').then(
-        function (result) {
-          let res = result.stdout;
-          cy.readFile('cypress/downloads/' + res)
-            .should('not.be.empty')
-            .then((fileContent) => {
-              assert(
-                fileContent.length === rules.length,
-                'Length of rules is different',
-              );
-              fileContent.forEach((item) => {
-                rules.forEach((rule) => {
-                  if (item['name'].includes(rule.title)) {
-                    assert(
-                      item['name'].includes(rule.identifier.label),
-                      getComparisonMessage(
-                        'Identifier',
-                        rule.identifier.label,
-                        item['name'],
-                      ),
-                    );
-                    assert(
-                      rule.severity === item['severity'],
-                      getComparisonMessage(
-                        'Severity',
-                        rule.severity,
-                        item['severity'],
-                      ),
-                    );
-                    const remediationWording = rule.remediation_available
-                      ? 'Playbook'
-                      : 'Manual';
-                    assert(
-                      remediationWording === item['remediationType'],
-                      getComparisonMessage(
-                        'Remediation',
-                        remediationWording,
-                        item['remediationType'],
-                      ),
-                    );
-                  }
-                });
+      cy.task('latestDownload', 'json').then(function (result) {
+        let res = result.stdout;
+        cy.readFile('cypress/downloads/' + res)
+          .should('not.be.empty')
+          .then((fileContent) => {
+            assert(
+              fileContent.length === rules.length,
+              'Length of rules is different',
+            );
+            fileContent.forEach((item) => {
+              rules.forEach((rule) => {
+                if (item['name'].includes(rule.title)) {
+                  assert(
+                    item['name'].includes(rule.identifier.label),
+                    getComparisonMessage(
+                      'Identifier',
+                      rule.identifier.label,
+                      item['name'],
+                    ),
+                  );
+                  assert(
+                    rule.severity === item['severity'],
+                    getComparisonMessage(
+                      'Severity',
+                      rule.severity,
+                      item['severity'],
+                    ),
+                  );
+                  const remediationWording = rule.remediation_available
+                    ? 'Playbook'
+                    : 'Manual';
+                  assert(
+                    remediationWording === item['remediationType'],
+                    getComparisonMessage(
+                      'Remediation',
+                      remediationWording,
+                      item['remediationType'],
+                    ),
+                  );
+                }
               });
             });
-        },
-      );
+          });
+      });
     });
   });
 
