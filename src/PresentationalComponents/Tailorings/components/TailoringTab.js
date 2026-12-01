@@ -5,7 +5,7 @@ import {
   TableStateProvider,
   useFullTableState,
   useStateCallbacks,
-} from 'bastilian-tabletools';
+} from '@redhat-cloud-services/tabletools';
 
 import { RulesTable } from 'PresentationalComponents';
 

@@ -14,7 +14,7 @@ import {
   Content,
   ContentVariants,
 } from '@patternfly/react-core';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 import propTypes from 'prop-types';
 import useSupportedProfiles from 'Utilities/hooks/api/useSupportedProfiles';
 import useSecurityGuidesOS from 'Utilities/hooks/api/useSecurityGuidesOS';

@@ -2,8 +2,11 @@ import { useMemo, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useDeepCompareEffect } from 'use-deep-compare';
 import debounce from '@redhat-cloud-services/frontend-components-utilities/debounce';
-import { useFilterConfig, useSerialisedTableState } from 'bastilian-tabletools';
-import useTableToolsForDeprecatedTable from 'bastilian-tabletools/dist/components/DeprecatedTable/hooks/useTableToolsForDeprecatedTable';
+import {
+  useFilterConfig,
+  useSerialisedTableState,
+} from '@redhat-cloud-services/tabletools';
+import useTableToolsForDeprecatedTable from '@redhat-cloud-services/tabletools/dist/components/DeprecatedTable/hooks/useTableToolsForDeprecatedTable';
 import { filtersSerialiser } from 'PresentationalComponents/ComplianceTable/serialisers';
 import * as filters from '../Filters';
 

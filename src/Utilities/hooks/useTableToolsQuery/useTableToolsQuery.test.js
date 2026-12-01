@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import useComplianceApi from 'Utilities/hooks/useComplianceApi';
 import useTableToolsQuery from './useTableToolsQuery';
-import { useQueryWithUtilities } from 'bastilian-tabletools';
+import { useQueryWithUtilities } from '@redhat-cloud-services/tabletools';
 import {
   compileTotalResult,
   defaultCompileResult,
@@ -11,7 +11,7 @@ import {
 
 jest.mock('./helpers');
 
-jest.mock('bastilian-tabletools', () => ({
+jest.mock('@redhat-cloud-services/tabletools', () => ({
   useQueryWithUtilities: jest.fn(),
 }));
 jest.mock('Utilities/hooks/useComplianceApi');

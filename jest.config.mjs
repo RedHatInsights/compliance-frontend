@@ -23,7 +23,7 @@ export default {
       'aggregate-error',
       'indent-string',
       'clean-stack',
-      'bastilian-tabletools',
+      '@redhat-cloud-services/tabletools',
       '@tanstack/react-pacer',
       '@tanstack/pacer',
     ].join('|')})`,

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { InventoryTable } from '@redhat-cloud-services/frontend-components/Inventory';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 import {
   ComplianceRemediationButton,
   ErrorPage,

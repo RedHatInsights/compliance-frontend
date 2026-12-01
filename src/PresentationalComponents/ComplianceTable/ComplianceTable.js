@@ -1,6 +1,6 @@
 import React from 'react';
 import propTypes from 'prop-types';
-import { TableToolsTable } from 'bastilian-tabletools';
+import { TableToolsTable } from '@redhat-cloud-services/tabletools';
 import {
   paginationSerialiser,
   filtersSerialiser,

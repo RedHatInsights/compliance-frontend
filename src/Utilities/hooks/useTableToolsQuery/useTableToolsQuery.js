@@ -3,7 +3,7 @@ import { getIopMockResponse } from 'Utilities/mocks/getIopMockResponse';
 import { isIopApiMocksEnabled } from 'Utilities/mocks/iopApiMocksEnabled';
 import { useDeepCompareMemo, useDeepCompareCallback } from 'use-deep-compare';
 
-import { useQueryWithUtilities } from 'bastilian-tabletools';
+import { useQueryWithUtilities } from '@redhat-cloud-services/tabletools';
 import {
   compileTotalResult,
   defaultCompileResult,

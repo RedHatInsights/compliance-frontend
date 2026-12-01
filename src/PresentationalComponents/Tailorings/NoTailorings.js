@@ -11,7 +11,7 @@ import useSupportedProfiles from 'Utilities/hooks/api/useSupportedProfiles';
 import { RulesTable } from 'PresentationalComponents';
 import EditRulesButtonToolbarItem from 'SmartComponents/PolicyDetails/EditRulesButtonToolbarItem';
 import { Spinner } from '@patternfly/react-core';
-import { TableStateProvider } from 'bastilian-tabletools';
+import { TableStateProvider } from '@redhat-cloud-services/tabletools';
 import { getTerm } from '@/Utilities/helpers';
 
 const NoTailorings = ({ policy, columns }) => {

@@ -1,5 +1,5 @@
 import { useDeepCompareMemo } from 'use-deep-compare';
-import { useSerialisedTableState } from 'bastilian-tabletools';
+import { useSerialisedTableState } from '@redhat-cloud-services/tabletools';
 import { paramsWithFilters } from '../helpers';
 
 const useComplianceTableState = (useTableState, paramsOption) => {
