@@ -1,8 +1,14 @@
+import { IOP_COMPLIANCE_TITLE } from './constants';
 import { createIopProviderOptions } from './createIopProviderOptions';
 
 describe('createIopProviderOptions', () => {
   afterEach(() => {
     delete window.insights;
+    Object.defineProperty(window, 'parent', {
+      configurable: true,
+      value: window,
+    });
+    jest.restoreAllMocks();
   });
 
   it('exposes chrome auth and RBAC helpers via Scalprum options', async () => {
@@ -65,5 +71,33 @@ describe('createIopProviderOptions', () => {
     expect(rewritten.loadScripts).toEqual([
       `${window.location.origin}/assets/apps/inventory/js/inventory.js`,
     ]);
+  });
+
+  it('posts the page title to the parent Foreman window', () => {
+    const postMessage = jest.fn();
+    Object.defineProperty(window, 'parent', {
+      configurable: true,
+      value: { postMessage },
+    });
+
+    const { chrome } = createIopProviderOptions().api;
+    chrome.updateDocumentTitle('Policy name - SCAP policies');
+
+    expect(postMessage).toHaveBeenCalledWith(
+      {
+        type: IOP_COMPLIANCE_TITLE,
+        payload: { title: 'Policy name - SCAP policies' },
+      },
+      window.location.origin,
+    );
+  });
+
+  it('does not post a title when the app is not embedded', () => {
+    const postMessage = jest.spyOn(window, 'postMessage');
+
+    const { chrome } = createIopProviderOptions().api;
+    chrome.updateDocumentTitle('Reports');
+
+    expect(postMessage).not.toHaveBeenCalled();
   });
 });
