@@ -1,3 +1,5 @@
+import { IOP_COMPLIANCE_TITLE } from './constants';
+
 /**
  * ScalprumProvider options for IoP iframe — mirrors foreman_rh_cloud ScalprumContext shape.
  *
@@ -35,9 +37,14 @@ export function createIopProviderOptions(payload = {}) {
     on: () => {},
     hideGlobalFilter: () => undefined,
     updateDocumentTitle: (title) => {
-      if (title && typeof document !== 'undefined') {
-        document.title = title;
+      if (!title || typeof window === 'undefined' || window.parent === window) {
+        return;
       }
+
+      window.parent.postMessage(
+        { type: IOP_COMPLIANCE_TITLE, payload: { title } },
+        window.location.origin,
+      );
     },
     requestPdf: () => undefined,
     getApp: () => 'compliance',
