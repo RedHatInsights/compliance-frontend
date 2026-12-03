@@ -10,6 +10,7 @@ import useFeatureFlag from 'Utilities/hooks/unleash/useFeatureFlag';
 import useUnleashFlagsReady from 'Utilities/hooks/unleash/useUnleashFlagsReady';
 import { KESSEL_API_BASE_URL } from '@/constants';
 import { CenteredSpinner, WithPermission } from 'PresentationalComponents';
+import I18nProvider from 'Utilities/I18nProvider';
 import { getAppConfig } from '@/config/appConfig';
 
 const queryClient = new QueryClient();
@@ -26,7 +27,11 @@ const ComplianceDetails = (props) => {
       : false;
 
   if (!flagsReady) {
-    return <CenteredSpinner />;
+    return (
+      <I18nProvider>
+        <CenteredSpinner />
+      </I18nProvider>
+    );
   }
 
   const details = (
@@ -38,18 +43,20 @@ const ComplianceDetails = (props) => {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {isKesselEnabled ? (
-        <AccessCheck.Provider
-          baseUrl={window.location.origin}
-          apiPath={KESSEL_API_BASE_URL}
-        >
-          {details}
-        </AccessCheck.Provider>
-      ) : (
-        <RBACProvider appName="compliance">{details}</RBACProvider>
-      )}
-    </QueryClientProvider>
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        {isKesselEnabled ? (
+          <AccessCheck.Provider
+            baseUrl={window.location.origin}
+            apiPath={KESSEL_API_BASE_URL}
+          >
+            {details}
+          </AccessCheck.Provider>
+        ) : (
+          <RBACProvider appName="compliance">{details}</RBACProvider>
+        )}
+      </QueryClientProvider>
+    </I18nProvider>
   );
 };
 

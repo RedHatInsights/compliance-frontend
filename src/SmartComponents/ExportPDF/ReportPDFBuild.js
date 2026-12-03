@@ -15,6 +15,7 @@ import {
   t_global_font_size_heading_md,
 } from '@patternfly/react-tokens';
 import { API_BASE_URL } from '@/constants';
+import I18nProvider from 'Utilities/I18nProvider';
 import PolicyDetailsSection from './PolicyDetailsSection';
 import TopFailedRulesSection from './TopFailedRulesSection';
 import SystemsTableSection from './SystemsTableSection';
@@ -201,97 +202,104 @@ const ReportPDFBuild = ({ asyncData }) => {
   const continued = (setting) => ranges[setting]?.offset > 0;
 
   return (
-    <div style={styles.document}>
-      {(!options.slice || options.slice.first) && (
-        <>
-          <span style={styles.insightsHeader}>Red Hat Lightspeed</span>
-          <br />
-          <span style={styles.policyTitleHeader}>
-            {`Compliance: ${reportData.title}`}
-          </span>
-          {options.exportSettings.userNotes && (
+    <I18nProvider>
+      <div style={styles.document}>
+        {(!options.slice || options.slice.first) && (
+          <>
+            <span style={styles.insightsHeader}>Red Hat Lightspeed</span>
+            <br />
+            <span style={styles.policyTitleHeader}>
+              {`Compliance: ${reportData.title}`}
+            </span>
+            {options.exportSettings.userNotes && (
+              <>
+                <br />
+                <br />
+                <div
+                  style={{
+                    backgroundColor: t_global_background_color_200.value,
+                  }}
+                >
+                  <div style={styles.userNotes}>
+                    <div>User notes:</div>
+                    <div style={{ marginTop: t_global_spacer_sm.value }}>
+                      {options.exportSettings.userNotes}
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+            <br />
+            <br />
+            <PolicyDetailsSection reportData={reportData} styles={styles} />
+          </>
+        )}
+        {options.exportSettings.nonCompliantSystems &&
+          nonCompliantSystems.length > 0 && (
             <>
               <br />
               <br />
-              <div
-                style={{ backgroundColor: t_global_background_color_200.value }}
-              >
-                <div style={styles.userNotes}>
-                  <div>User notes:</div>
-                  <div style={{ marginTop: t_global_spacer_sm.value }}>
-                    {options.exportSettings.userNotes}
-                  </div>
-                </div>
-              </div>
+              <SystemsTableSection
+                sectionTitle={'Non-compliant systems'}
+                continued={continued('nonCompliantSystems')}
+                systemsData={nonCompliantSystems}
+                styles={styles}
+              />
             </>
           )}
-          <br />
-          <br />
-          <PolicyDetailsSection reportData={reportData} styles={styles} />
-        </>
-      )}
-      {options.exportSettings.nonCompliantSystems &&
-        nonCompliantSystems.length > 0 && (
-          <>
-            <br />
-            <br />
-            <SystemsTableSection
-              sectionTitle={'Non-compliant systems'}
-              continued={continued('nonCompliantSystems')}
-              systemsData={nonCompliantSystems}
-              styles={styles}
-            />
-          </>
-        )}
-      {options.exportSettings.unsupportedSystems &&
-        unsupportedSystems.length > 0 && (
-          <>
-            <br />
-            <br />
-            <SystemsTableSection
-              sectionTitle={'Systems with unsupported configuration'}
-              continued={continued('unsupportedSystems')}
-              systemsData={unsupportedSystems}
-              styles={styles}
-            />
-          </>
-        )}
-      {options.exportSettings.nonReportingSystems &&
-        nonReportingSystems.length > 0 && (
-          <>
-            <br />
-            <br />
-            <SystemsTableSection
-              sectionTitle={'Systems never reported'}
-              continued={continued('nonReportingSystems')}
-              systemsData={nonReportingSystems}
-              styles={styles}
-            />
-          </>
-        )}
-      {options.exportSettings.compliantSystems &&
-        compliantSystems.length > 0 && (
-          <>
-            <br />
-            <br />
-            <SystemsTableSection
-              sectionTitle={'Compliant systems'}
-              continued={continued('compliantSystems')}
-              systemsData={compliantSystems}
-              styles={styles}
-            />
-          </>
-        )}
-      {options.exportSettings.topTenFailedRules &&
-        topFailedRules.length > 0 && (
-          <>
-            <br />
-            <br />
-            <TopFailedRulesSection rulesData={topFailedRules} styles={styles} />
-          </>
-        )}
-      <br />
-    </div>
+        {options.exportSettings.unsupportedSystems &&
+          unsupportedSystems.length > 0 && (
+            <>
+              <br />
+              <br />
+              <SystemsTableSection
+                sectionTitle={'Systems with unsupported configuration'}
+                continued={continued('unsupportedSystems')}
+                systemsData={unsupportedSystems}
+                styles={styles}
+              />
+            </>
+          )}
+        {options.exportSettings.nonReportingSystems &&
+          nonReportingSystems.length > 0 && (
+            <>
+              <br />
+              <br />
+              <SystemsTableSection
+                sectionTitle={'Systems never reported'}
+                continued={continued('nonReportingSystems')}
+                systemsData={nonReportingSystems}
+                styles={styles}
+              />
+            </>
+          )}
+        {options.exportSettings.compliantSystems &&
+          compliantSystems.length > 0 && (
+            <>
+              <br />
+              <br />
+              <SystemsTableSection
+                sectionTitle={'Compliant systems'}
+                continued={continued('compliantSystems')}
+                systemsData={compliantSystems}
+                styles={styles}
+              />
+            </>
+          )}
+        {options.exportSettings.topTenFailedRules &&
+          topFailedRules.length > 0 && (
+            <>
+              <br />
+              <br />
+              <TopFailedRulesSection
+                rulesData={topFailedRules}
+                styles={styles}
+              />
+            </>
+          )}
+        <br />
+      </div>
+    </I18nProvider>
   );
 };
 
