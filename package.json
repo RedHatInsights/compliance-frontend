@@ -6,7 +6,7 @@
     "appname": "compliance"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.16",
+    "@babel/runtime": "^8.1.5",
     "@data-driven-forms/pf4-component-mapper": "^4.2.3",
     "@data-driven-forms/react-form-renderer": "^4.2.3",
     "@patternfly/patternfly": "^6.7.0",
@@ -77,9 +77,9 @@
     ]
   },
   "devDependencies": {
-    "@babel/core": "^7.29.16",
-    "@babel/plugin-transform-runtime": "^7.29.7",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/core": "^8.1.5",
+    "@babel/plugin-transform-runtime": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^7.29.7",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
@@ -95,7 +95,7 @@
     "@testing-library/user-event": "^14.6.13",
     "@types/react": "^18.3.32",
     "babel-loader": "^10.1.1",
-    "babel-plugin-istanbul": "^7.0.1",
+    "babel-plugin-istanbul": "^8.0.0",
     "better-docs": "^2.7.3",
     "css-loader": "^7.1.5",
     "cypress": "^16.4.0",
