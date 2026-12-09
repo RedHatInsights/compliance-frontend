@@ -1,4 +1,3 @@
-import IopSystemDetailsLink from 'PresentationalComponents/SystemDetailsLink/IopSystemDetailsLink';
 import { withForemanCsrf } from '@/iop/foremanCsrf';
 
 const appConfigIop = Object.freeze({
@@ -21,7 +20,6 @@ const appConfigIop = Object.freeze({
     complianceBasePath: '/insights_cloud/api/compliance/v2',
     inventoryBasePath: '/insights_cloud/api/inventory/v1',
   }),
-  systemDetailsLink: IopSystemDetailsLink,
   requestInterceptors: Object.freeze([withForemanCsrf]),
   routes: Object.freeze({
     systemPermissions: Object.freeze(['compliance:report:read']),

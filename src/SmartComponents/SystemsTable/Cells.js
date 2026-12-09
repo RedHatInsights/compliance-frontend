@@ -13,12 +13,12 @@ import DateFormat from '@redhat-cloud-services/frontend-components/DateFormat';
 import { ComplianceScore as PresentationalComplianceScore } from 'PresentationalComponents';
 import { unsupportedSystemWarningMessage } from '@/constants';
 import { getTerm } from '@/Utilities/helpers';
-import { getAppConfig } from '@/config/appConfig';
+import { getSystemDetailsLink } from '@/config/systemDetailsLink';
 
 const NEVER = 'Never';
 
 const SystemLink = ({ id, displayName, children }) => {
-  const SystemDetailsLink = getAppConfig().systemDetailsLink;
+  const SystemDetailsLink = getSystemDetailsLink();
 
   return (
     <SystemDetailsLink id={id} displayName={displayName}>

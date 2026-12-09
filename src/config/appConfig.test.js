@@ -1,8 +1,6 @@
 import { getAppConfig } from './appConfig';
 import { getAppConfigHcc } from './appConfig.hcc';
 import { getAppConfigIop } from './appConfig.iop';
-import HccSystemDetailsLink from 'PresentationalComponents/SystemDetailsLink/HccSystemDetailsLink';
-import IopSystemDetailsLink from 'PresentationalComponents/SystemDetailsLink/IopSystemDetailsLink';
 import { withForemanCsrf } from '@/iop/foremanCsrf';
 
 describe('appConfig', () => {
@@ -51,7 +49,6 @@ describe('appConfig', () => {
         'compliance:system:read',
         'compliance:policy:read',
       ]);
-      expect(config.systemDetailsLink).toBe(HccSystemDetailsLink);
       expect(config.requestInterceptors).toEqual([]);
     });
   });
@@ -87,7 +84,6 @@ describe('appConfig', () => {
       expect(config.routes.systemsPermissions).toEqual([
         'compliance:policy:read',
       ]);
-      expect(config.systemDetailsLink).toBe(IopSystemDetailsLink);
       expect(config.requestInterceptors).toEqual([withForemanCsrf]);
     });
   });

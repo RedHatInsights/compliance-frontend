@@ -1,5 +1,3 @@
-import HccSystemDetailsLink from 'PresentationalComponents/SystemDetailsLink/HccSystemDetailsLink';
-
 const appConfigHcc = Object.freeze({
   envTarget: 'hcc',
   features: Object.freeze({
@@ -20,7 +18,6 @@ const appConfigHcc = Object.freeze({
     complianceBasePath: '/api/compliance/v2',
     inventoryBasePath: '/api/inventory/v1',
   }),
-  systemDetailsLink: HccSystemDetailsLink,
   requestInterceptors: Object.freeze([]),
   routes: Object.freeze({
     systemPermissions: Object.freeze([
