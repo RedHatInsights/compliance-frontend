@@ -58,6 +58,9 @@
     },
     "vue-docgen-api": {
       "pug": "^3.0.1"
+    },
+    "sockjs@0.3.24": {
+      "websocket-driver": "0.8.3"
     }
   },
   "nyc": {
