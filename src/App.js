@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import NotificationsProvider from '@redhat-cloud-services/frontend-components-notifications/NotificationsProvider';
 import { RBACProvider } from '@redhat-cloud-services/frontend-components/RBACProvider';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
+import I18nProvider from 'Utilities/I18nProvider';
 import useFeatureFlag from 'Utilities/hooks/unleash/useFeatureFlag';
 import useUnleashFlagsReady from 'Utilities/hooks/unleash/useUnleashFlagsReady';
 import { AccessCheck } from '@project-kessel/react-kessel-access-check';
@@ -33,31 +34,37 @@ const App = (props) => {
   }, [chrome]);
 
   if (!flagsReady) {
-    return <CenteredSpinner />;
+    return (
+      <I18nProvider>
+        <CenteredSpinner />
+      </I18nProvider>
+    );
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {isKesselEnabled ? (
-        <AccessCheck.Provider
-          baseUrl={window.location.origin}
-          apiPath={KESSEL_API_BASE_URL}
-        >
-          <NotificationsProvider>
-            <Routes childProps={props} />
-          </NotificationsProvider>
-        </AccessCheck.Provider>
-      ) : (
-        <RBACProvider
-          key={isIop ? `iop-rbac-${permissionsEpoch}` : undefined}
-          appName="compliance"
-        >
-          <NotificationsProvider>
-            <Routes childProps={props} />
-          </NotificationsProvider>
-        </RBACProvider>
-      )}
-    </QueryClientProvider>
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        {isKesselEnabled ? (
+          <AccessCheck.Provider
+            baseUrl={window.location.origin}
+            apiPath={KESSEL_API_BASE_URL}
+          >
+            <NotificationsProvider>
+              <Routes childProps={props} />
+            </NotificationsProvider>
+          </AccessCheck.Provider>
+        ) : (
+          <RBACProvider
+            key={isIop ? `iop-rbac-${permissionsEpoch}` : undefined}
+            appName="compliance"
+          >
+            <NotificationsProvider>
+              <Routes childProps={props} />
+            </NotificationsProvider>
+          </RBACProvider>
+        )}
+      </QueryClientProvider>
+    </I18nProvider>
   );
 };
 
