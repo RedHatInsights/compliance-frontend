@@ -63,6 +63,7 @@ const ruleGroupFactory = Factory.define(({ transientParams }) => {
   return {
     id: faker.string.uuid(),
     type: 'rule_group',
+    title: faker.lorem.words({ min: 2, max: 3 }),
     children,
   };
 });

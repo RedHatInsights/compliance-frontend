@@ -7,7 +7,6 @@ import { buildSupportedProfiles } from '@/__factories__/supportedProfiles';
 import { buildRules } from '@/__factories__/rules';
 import { buildTailorings } from '@/__factories__/tailorings';
 import { buildSecurityGuide } from '@/__factories__/securityGuides';
-import { buildRuleGroups } from '@/__factories__/ruleGroups';
 import ruleTreeFactory, {
   collectIdsFromTree,
   extendRuleTree,
@@ -26,7 +25,6 @@ import {
   interceptSecurityGuideTree,
   interceptSSGValueDefinitions,
   interceptSupportedProfiles,
-  interceptRuleGroups,
   interceptTailoringRules,
   interceptProfileRules,
 } from '../../../cypress/utils/interceptors';
@@ -55,24 +53,17 @@ const fakeTree = ruleTreeFactory.build();
 // Adding 1 additional hardcoded node to profile tree
 const additionalRulesTree = buildRules(1);
 const additionalRule = additionalRulesTree[0];
-const additionalRuleGroupTree = buildRuleGroups(additionalRulesTree.length, [
-  additionalRule['rule_group_id'],
-])[0];
 const additionalNode = {
-  id: additionalRuleGroupTree.id,
+  id: additionalRule.rule_group_id,
   type: 'rule_group',
+  title: 'Additional security guide rules',
   children: [additionalRule],
 };
 const fakeSecurityGuideTree = extendRuleTree(fakeTree, additionalNode);
 
-// grab all rule group and rule ids to create fake rule groups and rules
-const { ruleGroupIds, ruleAndGroupIds } = collectIdsFromTree(fakeTree);
+// grab all rule group and rule ids to create fake rules
+const { ruleAndGroupIds } = collectIdsFromTree(fakeTree);
 
-// build rule groups and rules based on the ids
-const ruleGroups = [
-  ...buildRuleGroups(ruleGroupIds.length, ruleGroupIds),
-  additionalRuleGroupTree,
-];
 const rules = buildRules(ruleAndGroupIds.length, ruleAndGroupIds);
 const rulesSlice = rules.slice(0, 10); // return only 10 rules for the first page
 
@@ -127,7 +118,6 @@ describe('Tailorings - Tailorings on Edit policy', () => {
   beforeEach(() => {
     interceptPolicyTailorings(policy.id, tailorings, tailorings.length);
     interceptSecurityGuide(tailoring.security_guide_id, securityGuide);
-    interceptRuleGroups(securityGuide.id, ruleGroups, ruleGroups.length);
 
     interceptTailoringTree(policy.id, tailoring.id, fakeTree);
     interceptSecurityGuideTree(securityGuide.id, fakeSecurityGuideTree);
@@ -162,28 +152,25 @@ describe('Tailorings - Tailorings on Edit policy', () => {
 
   describe('Tailorings tree view', () => {
     it('Select non default rules & reset selection', () => {
-      // take initial ruleGroup from tree
-      const foundRuleGroup = ruleGroups.find(
-        (group) => group.id === fakeSecurityGuideTree.id,
-      );
+      const rootGroup = fakeSecurityGuideTree;
 
-      getRowByTitle(foundRuleGroup.title).within(() => {
+      getRowByTitle(rootGroup.title).within(() => {
         cy.ouiaType('PF6/Checkbox').should('have.prop', 'checked', true);
       });
 
       // Switch toggle to show security guide tree
       cy.get('span[class*="switch__toggle"]').click();
       // check if checkbox changed from checked to indeterminate
-      getRowByTitle(foundRuleGroup.title).within(() => {
+      getRowByTitle(rootGroup.title).within(() => {
         cy.ouiaType('PF6/Checkbox').should('have.prop', 'indeterminate', true);
       });
 
       const filteredRules = rules.filter(
-        (rule) => rule.rule_group_id === foundRuleGroup.id,
+        (rule) => rule.rule_group_id === rootGroup.id,
       );
       const endpoint = `security_guides/${securityGuide.id}`;
       interceptRulesByGroupRequest(
-        foundRuleGroup.id,
+        rootGroup.id,
         endpoint,
         filteredRules,
         filteredRules.length,
@@ -191,14 +178,14 @@ describe('Tailorings - Tailorings on Edit policy', () => {
         50,
       );
 
-      getRowByTitle(foundRuleGroup.title).within(() => {
+      getRowByTitle(rootGroup.title).within(() => {
         cy.get('div').find("span[class*='table__toggle']").click();
       });
-      cy.wait(`@getRulesByGroupId-${foundRuleGroup.id}`);
+      cy.wait(`@getRulesByGroupId-${rootGroup.id}`);
 
       const newRulesSet = [...filteredRules, ...additionalRulesTree];
       interceptRulesByGroupRequest(
-        additionalRuleGroupTree.id,
+        additionalNode.id,
         endpoint,
         newRulesSet,
         newRulesSet.length,
@@ -207,9 +194,9 @@ describe('Tailorings - Tailorings on Edit policy', () => {
       );
 
       // expand group and check if not selected
-      getRowByTitle(additionalRuleGroupTree.title).within(() => {
+      getRowByTitle(additionalNode.title).within(() => {
         cy.get('div').find("span[class*='table__toggle']").click();
-        cy.wait(`@getRulesByGroupId-${additionalRuleGroupTree.id}`);
+        cy.wait(`@getRulesByGroupId-${additionalNode.id}`);
         cy.ouiaType('PF6/Checkbox').should('not.be.checked');
       });
       // check if rule is not selected under rule group
@@ -217,7 +204,7 @@ describe('Tailorings - Tailorings on Edit policy', () => {
         cy.ouiaType('PF6/Checkbox').should('not.be.checked');
       });
       // select rule group and check if selected
-      getRowByTitle(additionalRuleGroupTree.title).within(() => {
+      getRowByTitle(additionalNode.title).within(() => {
         cy.ouiaType('PF6/Checkbox').check();
         cy.ouiaType('PF6/Checkbox').should('be.checked');
       });
@@ -229,14 +216,14 @@ describe('Tailorings - Tailorings on Edit policy', () => {
       // check reset selection works
       cy.contains('a', 'Reset to default').click();
       // select rule group and check if selected
-      getRowByTitle(additionalRuleGroupTree.title).within(() => {
+      getRowByTitle(additionalNode.title).within(() => {
         cy.ouiaType('PF6/Checkbox').should('not.be.checked');
       });
       // check if rule is selected under rule group
       getRowByTitle(additionalRule.title).within(() => {
         cy.ouiaType('PF6/Checkbox').should('not.be.checked');
       });
-      getRowByTitle(foundRuleGroup.title).within(() => {
+      getRowByTitle(rootGroup.title).within(() => {
         cy.ouiaType('PF6/Checkbox').should('have.prop', 'indeterminate', true);
       });
     });
@@ -268,7 +255,6 @@ describe('Tailorings - Tailorings on Policy details', () => {
   beforeEach(() => {
     interceptPolicyTailorings(policy.id, tailorings, tailorings.length);
     interceptSecurityGuide(tailoring.security_guide_id, securityGuide);
-    interceptRuleGroups(securityGuide.id, ruleGroups, ruleGroups.length);
 
     interceptTailoringTree(policy.id, tailoring.id, fakeTree);
     interceptSSGValueDefinitions(
@@ -410,11 +396,8 @@ describe('Tailorings - Tailorings on Policy details', () => {
             });
           return;
         }
-        const foundRuleGroup = ruleGroups.find((group) => group.id === node.id);
-        if (!foundRuleGroup) return;
-
         const filteredRules = rules.filter(
-          (rule) => rule.rule_group_id === foundRuleGroup.id,
+          (rule) => rule.rule_group_id === node.id,
         );
 
         accumulatedRules = [...accumulatedRules, ...filteredRules];
@@ -425,7 +408,7 @@ describe('Tailorings - Tailorings on Policy details', () => {
         // dynamically intercept requests as filtering by rule_group_id includes new group ids
         const endpoint = `policies/${policy.id}/tailorings/${tailoring.id}`;
         interceptRulesByGroupRequest(
-          foundRuleGroup.id,
+          node.id,
           endpoint,
           firstBatch,
           accumulatedRules.length,
@@ -436,7 +419,7 @@ describe('Tailorings - Tailorings on Policy details', () => {
         // Intercept second request (remaining rules, if any)
         if (secondBatch.length > 0) {
           interceptRulesByGroupRequest(
-            `${foundRuleGroup.id}-50`,
+            `${node.id}-50`,
             endpoint,
             secondBatch,
             accumulatedRules.length,
@@ -445,14 +428,14 @@ describe('Tailorings - Tailorings on Policy details', () => {
           );
         }
 
-        getRowByTitle(foundRuleGroup.title).within(() => {
+        getRowByTitle(node.title).within(() => {
           cy.get('div').find("span[class*='table__toggle']").click();
         });
 
         // Wait for rules to load
-        cy.wait(`@getRulesByGroupId-${foundRuleGroup.id}`);
+        cy.wait(`@getRulesByGroupId-${node.id}`);
         if (secondBatch.length > 0) {
-          cy.wait(`@getRulesByGroupId-${foundRuleGroup.id}-50`);
+          cy.wait(`@getRulesByGroupId-${node.id}-50`);
         }
 
         // Recursively check children

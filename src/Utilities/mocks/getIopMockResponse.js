@@ -12,7 +12,6 @@ import {
   iopMockReports,
   iopMockReportsOs,
   iopMockSecurityGuidesOs,
-  iopMockRuleGroups,
   iopMockRules,
   iopMockRuleTree,
   iopMockSecurityGuides,
@@ -130,8 +129,6 @@ const getRawListForEndpoint = (endpoint, params = {}) => {
     case 'profileRules':
     case 'rules':
       return listPayload(rulesForParams(params), params);
-    case 'ruleGroups':
-      return listPayload(iopMockRuleGroups, params);
     case 'valueDefinitions':
       return listPayload(iopMockValueDefinitions, params);
     case 'reportRuleResults':

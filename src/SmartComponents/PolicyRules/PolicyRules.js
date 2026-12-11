@@ -12,7 +12,6 @@ import {
   prepareTreeTable,
   skips,
 } from 'PresentationalComponents/Tailorings/helpers';
-import useSecurityGuideData from 'PresentationalComponents/Tailorings/hooks/useSecurityGuideData';
 
 const PolicyDefaultRules = () => {
   const tableState = useFullTableState();
@@ -46,13 +45,6 @@ const PolicyDefaultRules = () => {
   });
 
   const {
-    data: { ruleGroups },
-  } = useSecurityGuideData({
-    securityGuideId,
-    ...shouldSkip.securityGuide,
-  });
-
-  const {
     data: { rules: profileRules, ruleTree: profileRuleTree },
     exporter,
   } = useSecurityGuideProfileData({
@@ -67,9 +59,8 @@ const PolicyDefaultRules = () => {
     () =>
       prepareTreeTable({
         profileRuleTree,
-        ruleGroups,
       }),
-    [ruleGroups, profileRuleTree],
+    [profileRuleTree],
   );
 
   return (

@@ -6,13 +6,12 @@ const sortNodes = (a, b) => {
   return A < B ? -1 : A > B ? 1 : 0;
 };
 
-export const buildTreeTable = (ruleTree, ruleGroups) => {
+export const buildTreeTable = (ruleTree) => {
   const growTree = (ruleTree, parents) =>
     ruleTree
       ?.map((branch) => {
         if (branch.type === 'rule_group') {
           const currentParents = [...(parents || []), branch.id];
-          const ruleGroup = ruleGroups?.find(({ id }) => id === branch.id);
 
           const children =
             branch.children?.length > 0
@@ -23,7 +22,7 @@ export const buildTreeTable = (ruleTree, ruleGroups) => {
             ? {
                 type: branch.type,
                 itemId: branch.id,
-                ...(ruleGroup ? { title: ruleGroup.title } : {}),
+                title: branch.title,
                 twigs: children
                   ?.filter(({ type }) => type === 'rule_group')
                   .sort(sortNodes),
@@ -138,24 +137,16 @@ const prepareTreeTable = ({
   profileRuleTree,
   tailoringRuleTree,
   securityGuideRuleTree,
-  ruleGroups,
   additionalRules,
 }) => {
   const builtSecurityGuideTree =
-    ruleGroups &&
-    securityGuideRuleTree &&
-    buildTreeTable(securityGuideRuleTree, ruleGroups);
+    securityGuideRuleTree && buildTreeTable(securityGuideRuleTree);
   const additionalRulesTree =
     builtSecurityGuideTree &&
     groupRulesInGroups(additionalRules, builtSecurityGuideTree);
-  const tree =
-    ruleGroups &&
-    (profileRuleTree || tailoringRuleTree || securityGuideRuleTree)
-      ? buildTreeTable(
-          tailoringRuleTree || profileRuleTree || securityGuideRuleTree,
-          ruleGroups,
-        )
-      : undefined;
+  const sourceTree =
+    tailoringRuleTree || profileRuleTree || securityGuideRuleTree;
+  const tree = sourceTree ? buildTreeTable(sourceTree) : undefined;
 
   return mergeTree(additionalRulesTree, tree);
 };
