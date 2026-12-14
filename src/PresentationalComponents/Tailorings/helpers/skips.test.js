@@ -19,7 +19,6 @@ describe('skips', () => {
       securityGuide: {
         skipRuleTree: true,
         skipRules: true,
-        skipRuleGroups: true,
         skipValueDefinitions: true,
       },
       profile: {
@@ -57,7 +56,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: true,
             skipValueDefinitions: true,
           },
           profile: {
@@ -85,7 +83,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: true,
             skipValueDefinitions: true,
           },
           profile: {
@@ -119,7 +116,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: true,
             skipValueDefinitions: false,
           },
           profile: {
@@ -141,7 +137,7 @@ describe('skips', () => {
         },
       };
 
-      it('should load rules, ruleTree and rule groups by default', () => {
+      it('should load rules and ruleTree by default', () => {
         expect(
           skips({
             skipProfile,
@@ -155,7 +151,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: false,
             skipValueDefinitions: true,
           },
           profile: {
@@ -189,7 +184,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: false,
             skipValueDefinitions: false,
           },
           profile: {
@@ -230,7 +224,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: true,
-            skipRuleGroups: false,
             skipValueDefinitions: true,
           },
           profile: {
@@ -264,7 +257,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: false,
-            skipRuleGroups: false,
             skipValueDefinitions: true,
           },
           profile: {
@@ -286,7 +278,7 @@ describe('skips', () => {
         },
       };
 
-      it('should load rules, ruleTree and rule groups by default', () => {
+      it('should load rules and ruleTree by default', () => {
         expect(
           skips({
             skipProfile,
@@ -300,7 +292,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: true,
-            skipRuleGroups: false,
             skipValueDefinitions: true,
           },
           profile: {
@@ -335,7 +326,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: false,
-            skipRuleGroups: false,
             skipValueDefinitions: false,
           },
           profile: {
@@ -376,7 +366,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: true,
-            skipRuleGroups: true,
             skipValueDefinitions: true,
           },
           profile: {
@@ -410,7 +399,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: true,
             skipRules: false,
-            skipRuleGroups: true,
             skipValueDefinitions: true,
           },
           profile: {
@@ -432,7 +420,7 @@ describe('skips', () => {
         },
       };
 
-      it('should load rules, ruleTree and rule groups by default', () => {
+      it('should load rules and ruleTree by default', () => {
         expect(
           skips({
             skipProfile,
@@ -446,7 +434,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: true,
-            skipRuleGroups: false,
             skipValueDefinitions: true,
           },
           profile: {
@@ -481,7 +468,6 @@ describe('skips', () => {
           securityGuide: {
             skipRuleTree: false,
             skipRules: false,
-            skipRuleGroups: false,
             skipValueDefinitions: false,
           },
           profile: {

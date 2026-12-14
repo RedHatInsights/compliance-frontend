@@ -103,7 +103,6 @@ const TailoringTab = ({
     rulesLoading: securityGuideRulesLoading,
     data: {
       securityGuide,
-      ruleGroups,
       ruleTree: securityGuideRuleTree,
       rules: securityGuideRules,
       valueDefinitions,
@@ -169,18 +168,14 @@ const TailoringTab = ({
   const ruleTree = useMemo(
     () =>
       prepareTreeTable({
-        shouldSkip,
         securityGuideRuleTree,
         profileRuleTree,
         tailoringRuleTree,
         additionalRules,
-        ruleGroups,
       }),
     [
-      shouldSkip,
       tailoringRuleTree,
       additionalRules,
-      ruleGroups,
       securityGuideRuleTree,
       profileRuleTree,
     ],

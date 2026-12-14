@@ -141,7 +141,7 @@ const rule = (
 
 const group = (id, title, children) => ({ id, title, children });
 
-// Shared by the rule tree, rule groups and rules so policy details can title each node.
+// Shared by the rule tree and rules so policy details can title each node.
 const POLICY_RULE_NODES = [
   group('4f1c2a10-1111-4a11-8a11-000000000001', 'System Settings', [
     group('4f1c2a10-1111-4a11-8a11-000000000002', 'Configuring SSH', [
@@ -243,33 +243,11 @@ const toApiRuleTree = (nodes) =>
       ? {
           id: node.id,
           type: 'rule_group',
+          title: node.title,
           children: toApiRuleTree(node.children),
         }
       : { id: node.id, type: 'rule' },
   );
-
-const collectRuleGroups = (nodes, groups = []) => {
-  nodes.forEach((node) => {
-    if (!isRuleGroup(node)) {
-      return;
-    }
-
-    groups.push({
-      id: node.id,
-      ref_id: `xccdf_org.ssgproject.content_group_${node.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '_')}`,
-      title: node.title,
-      description: node.title,
-      rationale: '',
-      precedence: groups.length + 1,
-      type: 'rule_group',
-    });
-    collectRuleGroups(node.children, groups);
-  });
-
-  return groups;
-};
 
 const collectRules = (nodes, groupId = null, rules = []) => {
   nodes.forEach((node) => {
@@ -302,7 +280,6 @@ const collectRules = (nodes, groupId = null, rules = []) => {
 };
 
 export const iopMockRuleTree = toApiRuleTree(POLICY_RULE_NODES);
-export const iopMockRuleGroups = collectRuleGroups(POLICY_RULE_NODES);
 export const iopMockRules = collectRules(POLICY_RULE_NODES);
 export const iopMockValueDefinitions = buildValueDefinitions(4);
 

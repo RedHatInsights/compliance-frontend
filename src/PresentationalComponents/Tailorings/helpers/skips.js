@@ -2,7 +2,6 @@ const noTableStateSkips = {
   securityGuide: {
     skipRuleTree: true,
     skipRules: true,
-    skipRuleGroups: true,
     skipValueDefinitions: true,
   },
   profile: {
@@ -35,7 +34,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: true,
           skipRules: true,
-          skipRuleGroups: true,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -51,7 +49,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: true,
           skipRules: true,
-          skipRuleGroups: !securityGuideId,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -69,7 +66,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: true,
           skipRules: selectedRulesOnlyEnabled,
-          skipRuleGroups: true,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -85,7 +81,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: !securityGuideId,
           skipRules: !securityGuideId || hasNoOpenItems,
-          skipRuleGroups: !securityGuideId,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -103,7 +98,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: !securityGuideId,
           skipRules: !securityGuideId || selectedRulesOnlyEnabled,
-          skipRuleGroups: !securityGuideId,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -119,7 +113,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: !securityGuideId,
           skipRules: !securityGuideId || hasNoOpenItems,
-          skipRuleGroups: !securityGuideId,
           skipValueDefinitions: hasNoOpenItems,
         },
         profile: {
@@ -137,7 +130,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: true,
           skipRules: true,
-          skipRuleGroups: true,
           skipValueDefinitions: true,
         },
         profile: {
@@ -153,7 +145,6 @@ const skipProfiles = ({
         securityGuide: {
           skipRuleTree: true,
           skipRules: true,
-          skipRuleGroups: !securityGuideId, // need
           skipValueDefinitions: true,
         },
         profile: {

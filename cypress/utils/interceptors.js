@@ -115,22 +115,6 @@ export const interceptSupportedProfiles = (supportedProfiles, total, offset=0, l
   }).as('getSupportedProfiles');
 }
 
-export const interceptRuleGroups = (securityGuideId, ruleGroupsData, total, offset=0, limit=50) => {
-  cy.intercept(
-    `/api/compliance/v2/security_guides/${securityGuideId}/rule_groups*`,
-    {
-      statusCode: 200,
-      body: {
-        data: ruleGroupsData,
-        meta: {
-          limit,
-          offset,
-          total: total || ruleGroupsData.length,
-        }
-    }
-  }).as('getRuleGroups');
-}
-
 export const interceptTailoringRules = (policyId, tailoringId, rulesData, total, offset=0, limit=10, searchParams = "") => {
   cy.intercept(
     `/api/compliance/v2/policies/${policyId}/tailorings/${tailoringId}/rules*${searchParams}`,

@@ -1,13 +1,11 @@
 import useSecurityGuideRuleTree from 'Utilities/hooks/api/useSecurityGuideRuleTree';
 import useSecurityGuide from 'Utilities/hooks/api/useSecurityGuide';
-import useRuleGroups from 'Utilities/hooks/api/useRuleGroups';
 import useValueDefinitions from 'Utilities/hooks/api/useValueDefinitions';
 import useRules from 'Utilities/hooks/api/useRules';
 
 const useSecurityGuideData = ({
   securityGuideId,
   skipRuleTree,
-  skipRuleGroups,
   skipValueDefinitions,
   skipRules,
   groupFilter,
@@ -30,18 +28,6 @@ const useSecurityGuideData = ({
       securityGuideId,
     },
     skip: skipRuleTree,
-  });
-
-  const {
-    data: { data: ruleGroups } = {},
-    loading: ruleGroupsLoading,
-    error: ruleGroupsError,
-  } = useRuleGroups({
-    params: {
-      securityGuideId,
-    },
-    skip: skipRuleGroups,
-    batched: true,
   });
 
   const {
@@ -83,18 +69,15 @@ const useSecurityGuideData = ({
     loading:
       rulesLoading ||
       ruleTreeLoading ||
-      ruleGroupsLoading ||
       valueDefinitionsLoading ||
       securityGuideLoading,
     error:
       rulesError ||
       ruleTreeError ||
-      ruleGroupsError ||
       valueDefinitionsError ||
       securityGuideError,
     data: {
       ...(securityGuideId ? { securityGuide } : {}),
-      ...(!skipRuleGroups ? { ruleGroups } : {}),
       ...(!skipValueDefinitions ? { valueDefinitions } : {}),
       ...(!skipRuleTree ? { ruleTree } : {}),
       ...(!skipRules ? { rules } : {}),
