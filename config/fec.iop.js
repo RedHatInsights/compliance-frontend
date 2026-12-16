@@ -1,5 +1,4 @@
 const { resolve } = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 // PF5 and PF6 ship different font files under the same names. FEC emits
 // fonts/[name][ext], so the second pack overwrites the first.
@@ -12,6 +11,50 @@ class IopDistinctFontFilenamesPlugin {
       ) {
         rule.generator.filename = 'fonts/[name].[contenthash][ext]';
       }
+    });
+  }
+}
+
+class IopNativeHtmlPlugin {
+  apply(compiler) {
+    compiler.options.output.htmlFilename = 'index.html';
+
+    compiler.hooks.thisCompilation.tap('IopNativeHtmlPlugin', (compilation) => {
+      const { HtmlModulesPlugin } = compiler.webpack.html;
+      HtmlModulesPlugin.getCompilationHooks(compilation).injectTags.tap(
+        'IopNativeHtmlPlugin',
+        (tags, { outputName }) => {
+          if (outputName !== 'index.html') {
+            return tags;
+          }
+
+          const cssFiles = new Set();
+          for (const entrypoint of compilation.entrypoints.values()) {
+            const files = entrypoint.getFiles();
+            const fromIopEntry = files.some((file) =>
+              /(^|\/)entry(\.[^/]+)?\.js$/.test(file),
+            );
+            if (!fromIopEntry) {
+              continue;
+            }
+            files.forEach((file) => {
+              if (file.endsWith('.css')) {
+                cssFiles.add(file);
+              }
+            });
+          }
+
+          cssFiles.forEach((file) => {
+            tags.push({
+              tag: 'link',
+              attrs: { rel: 'stylesheet', href: file },
+              injectTo: 'head',
+            });
+          });
+
+          return tags;
+        },
+      );
     });
   }
 }
@@ -46,15 +89,8 @@ module.exports = {
   },
   deployment: 'assets/apps',
   standalone: true,
-  appEntry: resolve(rootDir, './src/iop/entry.js'),
-  plugins: [
-    new IopDistinctFontFilenamesPlugin(),
-    new HtmlWebpackPlugin({
-      template: resolve(rootDir, './src/iop/index.html'),
-      inject: true,
-      chunks: ['App'],
-    }),
-  ],
+  appEntry: resolve(rootDir, './src/iop/index.html'),
+  plugins: [new IopDistinctFontFilenamesPlugin(), new IopNativeHtmlPlugin()],
   moduleFederation: {
     bundleChromeShared: true,
   },
